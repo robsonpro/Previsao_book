@@ -195,7 +195,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ST6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos auto-regressivos integrados de médias móveis (ARIMA)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos autorregressivos integrados de médias móveis (ARIMA)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -259,15 +259,15 @@ window.Quarto = {
 
 <section id="modelos-com-erro-aproximado-por-arima" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="modelos-com-erro-aproximado-por-arima"><span class="header-section-number">7.1</span> Modelos com erro aproximado por ARIMA</h2>
-<p>Os modelos de regressão dinâmica possibilitam a inclusão de variáveis ou séries temporais regressoras ou independentes, além de modelar o resíduo da regressão via ARIMA, unindo as capacidades dos métodos expostos nos capítulos 4 e 6. Um modelo de regressão dinâmica pode ser expresso conforme <a href="#eq-regdin" class="quarto-xref">Equação&nbsp;<span>7.1</span></a>, onde <span class="math inline">\(\varepsilon_t\)</span> é ruído branco. Ou seja, o modelo permite que os resíduos do modelo de regressão, agora denominados <span class="math inline">\(\eta_t\)</span>, sejam autocorrelacionados, sendo esta autocorrelação seja tratada por um modelo ARIMA. Pode-se observar que o modelo de regressão contempla de uma até <span class="math inline">\(k\)</span> séries temporais regressoras, <span class="math inline">\(x_{t1}, \ldots, x_{tk}\)</span>.</p>
+<p>Os modelos de regressão dinâmica possibilitam a inclusão de variáveis ou séries temporais regressoras ou independentes, além de modelar o resíduo da regressão via ARIMA, unindo as capacidades dos métodos expostos nos capítulos 4 e 6. Um modelo de regressão dinâmica pode ser expresso conforme <a href="#eq-regdin" class="quarto-xref">Equação&nbsp;<span>7.1</span></a>, onde <span class="math inline">\(\varepsilon_t\)</span> é ruído branco. Ou seja, o modelo permite que os resíduos do modelo de regressão, agora denominados <span class="math inline">\(\eta_t\)</span>, sejam autocorrelacionados, sendo esta autocorrelação tratada por um modelo ARIMA. Pode-se observar que o modelo de regressão contempla de uma até <span class="math inline">\(k\)</span> séries temporais regressoras, <span class="math inline">\(x_{t1}, \ldots, x_{tk}\)</span>.</p>
 <p><span id="eq-regdin"><span class="math display">\[
 \begin{matrix}
 y_t = \beta_0 + \beta_1x_{t1} + \cdots + \beta_kx_{tk} + \eta_t, \\
-(1-\phi_1B- \ldots - \phi_pB^p)(1-B)^d\eta_t = c+( 1+\theta_1B+\ldots+\theta_qB^q)\varepsilon_t
+(1-\phi_1B- \ldots - \phi_pB^p)(1-B)^d\eta_t = ( 1+\theta_1B+\ldots+\theta_qB^q)\varepsilon_t
 \end{matrix}
 \tag{7.1}\]</span></span></p>
-<p>Os coeficientes de regressão, <span class="math inline">\(\beta_0, \ldots, \beta_k\)</span>, e do modelo ARIMA, <span class="math inline">\(\phi_1B, \ldots, \phi_p, \theta_1, \ldots, \theta_q\)</span> são estimados em conjunto minimizando <span class="math inline">\(\varepsilon_t\)</span> . A estimativa isolada dos coeficientes de regressão minimizando <span class="math inline">\(\eta_t\)</span> acarretaria diversos problemas no modelo. É importante também que a série a ser predita e as regressoras sejam estacionárias, de forma que o grau de diferenciação <span class="math inline">\(d\)</span> necessário para se obter a estacionariedade seja aplicado.</p>
-<p>A <a href="#fig-en_temp" class="quarto-xref">Figura&nbsp;<span>7.1</span></a> plota séries temporais com frequência diária para o ano de 2023 do consumo médio de eletricidade advinda de geração hidráulica no subsistema do sudeste e centro oeste do Brasil e de temperatura média diária da cidade de Uberlândia em Minas Gerais. Tal cidade foi considerada por ser uma que representa bem a temperatura média de ambas as regiões dentre as monitoras pelo INMET. Pode-se sugerir um modelo de regressão dinâmica para o consumo diário de energia em função da temperatura média diária, descrevendo os erros com um modelo ARIMA.</p>
+<p>Os coeficientes de regressão, <span class="math inline">\(\beta_0, \ldots, \beta_k\)</span>, e do modelo ARIMA, <span class="math inline">\(\phi_1, \ldots, \phi_p, \theta_1, \ldots, \theta_q\)</span> são estimados em conjunto minimizando <span class="math inline">\(\varepsilon_t\)</span> . A estimativa isolada dos coeficientes de regressão minimizando <span class="math inline">\(\eta_t\)</span> acarretaria diversos problemas no modelo. É importante também que a série a ser predita e as regressoras sejam estacionárias, de forma que o grau de diferenciação <span class="math inline">\(d\)</span> necessário para se obter a estacionariedade seja aplicado.</p>
+<p>A <a href="#fig-en_temp" class="quarto-xref">Figura&nbsp;<span>7.1</span></a> plota séries temporais com frequência diária para o ano de 2023 do geração média de eletricidade advinda de geração hidráulica no subsistema do sudeste e centro oeste do Brasil e de temperatura média diária da cidade de Uberlândia em Minas Gerais. Tal cidade foi considerada por ser uma que representa bem a temperatura média de ambas as regiões dentre as monitoradas pelo INMET. Pode-se sugerir um modelo de regressão dinâmica para a geração diária de energia em função da temperatura média diária, descrevendo os erros com um modelo ARIMA.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-en_temp" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -276,7 +276,7 @@ y_t = \beta_0 + \beta_1x_{t1} + \cdots + \beta_kx_{tk} + \eta_t, \\
 <img src="ST7_files/figure-html/fig-en_temp-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-en_temp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.1: Consumo de energia elétrica e temperatura no sudeste e centro oeste do Brasil
+Figura&nbsp;7.1: Geração de energia elétrica e temperatura no sudeste e centro oeste do Brasil
 </figcaption>
 </figure>
 </div>
@@ -300,8 +300,8 @@ AIC=6433,85   AICc=6434,28   BIC=6464,58</code></pre>
 <p>O modelo obtido pode ser expresso conforme segue.</p>
 <p><span class="math display">\[
 \begin{align}
-y_t &amp;= 62.7853x_t + \eta_t\\
-(1-1,76B+0.96B^2-0.19B^3)(1+0.0487B^{7})\eta_t &amp;= (1+0.8358B)( 1+0.9290B^{7})\varepsilon_t
+y_t &amp;= 62{,}7853x_t + \eta_t\\
+(1-1{,}76B+0{,}96B^2-0{,}19B^3)(1+0{,}0487B^{7})\eta_t &amp;= (1+0{,}8358B)( 1+0{,}9290B^{7})\varepsilon_t
 \end{align}
 \]</span></p>
 <p>Os resíduos do modelo ARIMA, <span class="math inline">\(\varepsilon_t\)</span> devem apresentar padrão de ruído branco. Já os de regressão, <span class="math inline">\(\eta_t\)</span>, não apresentam pressuposição. A <a href="#fig-resireg" class="quarto-xref">Figura&nbsp;<span>7.2</span></a> apresenta os gráficos de resíduos para <span class="math inline">\(\eta_t\)</span>. Observa-se autocorrelação e padrão de sazonalidade semanal.</p>
@@ -392,15 +392,15 @@ Figura&nbsp;7.5: Previsão para o consumo de energia hidráulica
 </div>
 </div>
 </div>
-<p>Um outro exemplo adequado à regressão dinâmica seria o de previsão de produção de grãos considerando a área plantada como série regressora. Conforme, visto no capítulo 4, ao se considerar tal caso a regressão apenas não foi suficiente, uma vez que os resíduos apresentavam autocorrelação positiva e significativa até a defasagem de 4 unidades de tempo. A <a href="#fig-graos" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> plota novamente as séries em questão.</p>
+<p>Um outro exemplo adequado à regressão dinâmica seria o de previsão de produção de grãos considerando a área plantada como série regressora. Conforme visto no capítulo 4, ao se considerar tal caso a regressão apenas não foi suficiente, uma vez que os resíduos apresentavam autocorrelação positiva e significativa até a defasagem de 4 unidades de tempo. A <a href="#fig-graos_area" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> plota novamente as séries em questão.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-graos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-graos_area" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-graos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ST7_files/figure-html/fig-graos-1.png" class="img-fluid figure-img" width="672">
+<div aria-describedby="fig-graos_area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ST7_files/figure-html/fig-graos_area-1.png" class="img-fluid figure-img" width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-graos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-graos_area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;7.6: Produção de grãos no Brasil
 </figcaption>
 </figure>
@@ -416,21 +416,23 @@ Model: LM w/ ARIMA(1,1,0) errors
 Coefficients:
           ar1  area_plantada  intercept
       -0,5777         2,3417  3330,9042
-s.e.   0,1248         0,6146   967,0258
+s.e.   0,1248         0,6146   967,0261
 
-sigma^2 estimated as 87293212:  log likelihood=-442,22
+sigma^2 estimated as 87293215:  log likelihood=-442,22
 AIC=892,45   AICc=893,53   BIC=899,4</code></pre>
 </div>
 </div>
 <p><span class="math display">\[
-y_t = 3330,90 + 2.34 x_t + \eta_t \\
-(1 + 0,58B)(1 - B)\eta_t = \varepsilon_t
+\begin{align}
+y_t = 3330{,}90 + 2{,}34 x_t' + \eta_t' &amp;\\
+(1 + 0{,}58B)(1 - B)\eta_t &amp;= \varepsilon_t
+\end{align}
 \]</span></p>
 <p>Ou sem usar o operador de defasagem:</p>
 <p><span class="math display">\[
 \begin{align}
-y_t &amp;= 3330,90 + 2.34 x_t + \eta_t \\
-\eta'_t &amp;= -0,58\eta'_{t-1} + \varepsilon_t\end{align}
+y_t &amp;= 3330{,}90 + 2{,}34 x_t' + \eta_t' \\
+\eta'_t &amp;= -0{,}58\eta'_{t-1} + \varepsilon_t\end{align}
 \]</span></p>
 <p>A <a href="#fig-resigraos" class="quarto-xref">Figura&nbsp;<span>7.7</span></a> plota os resíduos obtidos para o modelo de regressão dinâmica para produção de grãos no Brasil. Os resíduos do modelo autoregressivo devem atender às pressuposições.</p>
 <div class="cell">
@@ -447,7 +449,7 @@ Figura&nbsp;7.7: Resíduos para o modelo de regressão dinâmica para produção
 </div>
 </div>
 </div>
-<p>A <a href="#fig-resiinnov" class="quarto-xref">Figura&nbsp;<span>7.8</span></a> expõe os gráficos dos resíduos do modelo autoregressivo do erro do modelo de regressão para produção de de grãos em função da área plantada. Pode-se observar a ausência de autocorrelação e boa aproximação com a distribuição normal.</p>
+<p>A <a href="#fig-resiinnov" class="quarto-xref">Figura&nbsp;<span>7.8</span></a> expõe os gráficos dos resíduos do modelo autorregressivo do erro do modelo de regressão para produção de grãos em função da área plantada. Pode-se observar a ausência de autocorrelação e boa aproximação com a distribuição normal.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-resiinnov" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -462,7 +464,7 @@ Figura&nbsp;7.8: Resíduos do modelo autoregressivo do erro do modelo de regress
 </div>
 </div>
 </div>
-<p>O teste de Ljung-Box, aprensentado na <a href="#tbl-lb_graos" class="quarto-xref">Tabela&nbsp;<span>7.2</span></a>, confirma a ausência de autocorrelação residual.</p>
+<p>O teste de Ljung-Box, apresentado na <a href="#tbl-lb_graos" class="quarto-xref">Tabela&nbsp;<span>7.2</span></a>, confirma a ausência de autocorrelação residual.</p>
 <div class="cell">
 <div id="tbl-lb_graos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -505,7 +507,7 @@ Figura&nbsp;7.9: Valores ajustados do modelo de regressão dinâmica para produ�
 </div>
 </div>
 </div>
-<p>A <a href="#fig-fcgraos" class="quarto-xref">Figura&nbsp;<span>7.10</span></a> plota a previsão de 2020 a 2023 para o modelo de regressão dinâmica em discussão. É importante alimentar o modelo não somente com o tempo desejado à frente, mas também com dados da variável regressora. Neste caso, foram separados dados dos últimos 4 anos disponíveis para tal. Observa-se que para os dois últimos anos a quantidade produzida superou a quantidade prevista pelo modelo, mesmo com a queda em 2023.</p>
+<p>A <a href="#fig-fcgraos" class="quarto-xref">Figura&nbsp;<span>7.10</span></a> plota a previsão de 2020 a 2024 para o modelo de regressão dinâmica em discussão. É importante alimentar o modelo não somente com o tempo desejado à frente, mas também com dados da variável regressora. Neste caso, foram separados dados dos últimos 5 anos disponíveis para tal. Observa-se que, para os dois últimos anos, a quantidade produzida superou a quantidade prevista pelo modelo, mesmo com a queda observada.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-fcgraos" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -514,7 +516,7 @@ Figura&nbsp;7.9: Valores ajustados do modelo de regressão dinâmica para produ�
 <img src="ST7_files/figure-html/fig-fcgraos-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fcgraos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.10: Valores ajustados do modelo de regressão dinâmica para produção de grãos em função da área plantada
+Figura&nbsp;7.10: Previsão do modelo de regressão dinâmica para produção de grãos em função da área plantada
 </figcaption>
 </figure>
 </div>
@@ -529,24 +531,24 @@ y_t = \beta_0 + \beta_1x_{t1} + \eta_t, \\
 \eta_t = \phi\eta_{t-1} + \varepsilon_t
 \end{matrix}
 \tag{7.2}\]</span></span></p>
-<p>Logo, <span class="math inline">\(y_t\)</span> tem média <span class="math inline">\(\beta_0 + \beta_1x_{t1} + \phi\eta_{t-1}\)</span> e variância <span class="math inline">\(\sigma^2\)</span>. A função densidade de probabilidade conjunta de <span class="math inline">\(y_1, y_2, \dots, y_t\)</span> pode ser denotada segundo a <span class="quarto-unresolved-ref">?eq-densconj</span>, supondo indep</p>
-<p><span class="math display">\[
-f(y_1, y_2, \dots, y_t|\beta_0 + \beta_1x_{t1} + \phi\eta_{t-1},\sigma^2)
-\]</span></p>
+<p>Logo, <span class="math inline">\(y_t\)</span> tem média <span class="math inline">\(\beta_0 + \beta_1x_{t1} + \phi\eta_{t-1}\)</span> e variância <span class="math inline">\(\sigma^2\)</span>. A função densidade de probabilidade conjunta de <span class="math inline">\(y_1, y_2, \dots, y_t\)</span> pode ser denotada segundo a <a href="#eq-densconj" class="quarto-xref">Equação&nbsp;<span>7.3</span></a>, (em construção…).</p>
+<p><span id="eq-densconj"><span class="math display">\[
+f(y_1, y_2, \dots, y_t|\beta_0 + \beta_1x_{t} + \phi\eta_{t-1},\sigma^2)
+\tag{7.3}\]</span></span></p>
 </section>
 </section>
 <section id="modelos-com-defasagem-distribuída" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="modelos-com-defasagem-distribuída"><span class="header-section-number">7.2</span> Modelos com defasagem distribuída</h2>
-<p>É comum em regressão dinâmica que as séries regressoras tenham efeito na série de interesse com atraso, isto é, a mudança na série regressora, <span class="math inline">\(x_t\)</span>, só será observada na série de interesse, <span class="math inline">\(y_t\)</span>, após alguns períodos. Em diversas aplicações este efeito defasado é esperado e passível de explicação. Por exemplo, um investimento em publicidade no período presente possivelmente não terá reflexo imediato nas vendas, mas sim em um futuro próximo. O efeito de uma política governamental no controle da inflação não terá efeito imediato nos preços e no consumo. No caso da relação entre demanda de energia elétrica e temperatura, pode-se elencar algumas razões para a defasagem entre o consumo de energia e o aumento de temperatura. O efeito do aumento da temperatura no consumo de energia não é instantâneo, pois os edifícios demoram um pouco a esquentar, de forma que a demanda por ar condicionado, por exemplo, seja defasada. As pessoas geralmente estão fora de casa durante a tarde, o horário mais quente do dia e usam o ar condicionado durante a noite. O consumo continua alto mesmo depois de a temperatura começar a cair, uma vez que o calor persiste por horas após a temperatura máxima.</p>
-<p>Seja um modelo de regressão dinâmica para <span class="math inline">\(y_t\)</span> em função de apenas uma variável, <span class="math inline">\(x_t\)</span>, com defasagem distribuída escrito segundo a <a href="#eq-regdinlag" class="quarto-xref">Equação&nbsp;<span>7.3</span></a>, onde <span class="math inline">\(\eta_t\)</span> é modelado por um processo ARIMA. <span class="math inline">\(\beta(B)\)</span> é denominada função de transferência ou de resposta de impulso e descreve como <span class="math inline">\(x_t\)</span> muda <span class="math inline">\(y_t\)</span> ao longo do tempo.</p>
+<p>É comum em regressão dinâmica que as séries regressoras tenham efeito na série de interesse com atraso, isto é, a mudança na série regressora, <span class="math inline">\(x_t\)</span>, só será observada na série de interesse, <span class="math inline">\(y_t\)</span>, após alguns períodos. Em diversas aplicações este efeito defasado é esperado e passível de explicação. Por exemplo, um investimento em publicidade no período presente possivelmente não terá reflexo imediato nas vendas, mas sim em um futuro próximo. O efeito de uma política governamental no controle da inflação não terá efeito imediato nos preços e no consumo. No caso da relação entre geração de energia elétrica e temperatura, pode-se elencar algumas razões para a defasagem entre o consumo de energia e o aumento de temperatura. O efeito do aumento da temperatura no consumo de energia não é instantâneo, pois os edifícios demoram um pouco a esquentar, de forma que a demanda por ar condicionado, por exemplo, seja defasada. As pessoas geralmente estão fora de casa durante a tarde, o horário mais quente do dia e usam o ar condicionado durante a noite. O consumo continua alto mesmo depois de a temperatura começar a cair, uma vez que o calor persiste por horas após a temperatura máxima.</p>
+<p>Seja um modelo de regressão dinâmica para <span class="math inline">\(y_t\)</span> em função de apenas uma variável, <span class="math inline">\(x_t\)</span>, com defasagem distribuída escrito segundo a <a href="#eq-regdinlag" class="quarto-xref">Equação&nbsp;<span>7.4</span></a>, onde <span class="math inline">\(\eta_t\)</span> é modelado por um processo ARIMA. <span class="math inline">\(\beta(B)\)</span> é denominada função de transferência ou de resposta de impulso e descreve como <span class="math inline">\(x_t\)</span> muda <span class="math inline">\(y_t\)</span> ao longo do tempo.</p>
 <p><span id="eq-regdinlag"><span class="math display">\[
 \begin{align}
-y_t =&amp; c + \beta_0x_t + \beta_1x_{t-1} + \dots + \beta_kx_{t-k} + \eta_t \\
-=&amp; c + (\beta_0 + \beta_1B + \beta_2B^2 + \dots + \beta_kB^k)x_t + \eta_t \\
-=&amp; c + \beta(B)x_t + \eta_t \\
+y_t =&amp; \beta_0 + \alpha_0x_t + \alpha_1x_{t-1} + \dots + \alpha_kx_{t-k} + \eta_t \\
+=&amp; \beta_0 + (\alpha_0 + \alpha_1B + \alpha_2B^2 + \dots + \alpha_kB^k)x_t + \eta_t \\
+=&amp; \beta_0 + \alpha(B)x_t + \eta_t \\
 \end{align}
-\tag{7.3}\]</span></span></p>
-<p><span class="citation" data-cites="box2008time">Box et al. (<a href="references.html#ref-box2008time" role="doc-biblioref">2008</a>)</span> e <span class="citation" data-cites="pankratz2012forecasting">Pankratz (<a href="references.html#ref-pankratz2012forecasting" role="doc-biblioref">2012</a>)</span> discutem métodos de identificação de modelos de regressão dinâmica. Aqui sugere-se uma abordagem prática de identificação considerando a função de correlação cruzada (<em>crossed correlation function</em> - CCF) entre <span class="math inline">\(y_t\)</span> e <span class="math inline">\(x_t\)</span>. Sejam as séries de produção total mensal de veículos automotores, do número de emplacamentos mensal e do consumo de energia mensal da indústria automobilística. As duas primeiras séries estão disponíveis em <a href="https://anfavea.com.br/site/edicoes-em-excel/">Anfavea</a> e a terceira está disponível em <a href="https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/consumo-de-energia-eletrica">Empresa de Pesquisa Energética</a>. Tais séries são plotadas na <a href="#fig-autoseries" class="quarto-xref">Figura&nbsp;<span>7.11</span></a>. Observa-se um padrão similar entre as séries. Observa-se também a queda em todas as séries devido a pandemia.</p>
+\tag{7.4}\]</span></span></p>
+<p><span class="citation" data-cites="box2008time">Box et al. (<a href="references.html#ref-box2008time" role="doc-biblioref">2008</a>)</span> e <span class="citation" data-cites="pankratz2012forecasting">Pankratz (<a href="references.html#ref-pankratz2012forecasting" role="doc-biblioref">2012</a>)</span> discutem métodos de identificação de modelos de regressão dinâmica. Aqui sugere-se uma abordagem prática de identificação considerando a função de correlação cruzada (<em>cross-correlation function</em> - CCF) entre <span class="math inline">\(y_t\)</span> e <span class="math inline">\(x_t\)</span>. Sejam as séries de produção total mensal de veículos automotores, do número de emplacamentos mensal e do consumo de energia mensal da indústria automobilística. As duas primeiras séries estão disponíveis em <a href="https://anfavea.com.br/site/edicoes-em-excel/">Anfavea</a> e a terceira está disponível em <a href="https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/consumo-de-energia-eletrica">Empresa de Pesquisa Energética</a>. Tais séries são plotadas na <a href="#fig-autoseries" class="quarto-xref">Figura&nbsp;<span>7.11</span></a>. Observa-se um padrão similar entre as séries. Observa-se também a queda em todas as séries devido à pandemia.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-autoseries" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -616,11 +618,11 @@ Tabela&nbsp;7.3: Teste de KPSS para as séries de volume de produção de veícu
 </figure>
 </div>
 </div>
-<p>A correlação cruzada <span class="math inline">\(r_{xy,k}\)</span> mede a correlação entre duas séries <span class="math inline">\(y_t\)</span> e <span class="math inline">\(x_t\)</span> com defasagem <span class="math inline">\(k\)</span> entre as séries. Tal estimativa é importante, uma vez que visa mensurar em quais defasagens as séries de interesse se relacionam melhor. Em regressão dinâmica com defasagem distribuída é importante tal identificação, visando a sugestão de possíveis regressores defasados. A <a href="#eq-ccf" class="quarto-xref">Equação&nbsp;<span>7.4</span></a> expõe o cálculo da função de correlação cruzada amostral.</p>
+<p>A correlação cruzada <span class="math inline">\(r_{xy,k}\)</span> mede a correlação entre duas séries <span class="math inline">\(y_t\)</span> e <span class="math inline">\(x_t\)</span> com defasagem <span class="math inline">\(k\)</span> entre as séries. Tal estimativa é importante, uma vez que visa mensurar em quais defasagens as séries de interesse se relacionam melhor. Em regressão dinâmica com defasagem distribuída é importante tal identificação, visando a sugestão de possíveis regressores defasados. A <a href="#eq-ccf" class="quarto-xref">Equação&nbsp;<span>7.5</span></a> expõe o cálculo da função de correlação cruzada amostral.</p>
 <p><span id="eq-ccf"><span class="math display">\[
-r_{xy,k} = \frac{\sum_{t=k+1}^T (y_t-\bar{y})(x_{t-k}-\bar{x})}{\sqrt {\sum_{t=1}^T (y_t-\bar{y})^2} \sqrt {\sum_{t=1}^T (x_{t-k}-\bar{x})^2}}
-\tag{7.4}\]</span></span></p>
-<p>A <a href="#fig-ccdprodener" class="quarto-xref">Figura&nbsp;<span>7.13</span></a> apresenta o correlograma de correlação cruzada entre as séries da indústria automobilística de consumo de energia e produção com dupla diferenciação - simples e sazonal. A diferenciação é recomendada para avaliação da correlação cruzada, de forma a evitar correlações espúrias. Observa-se correlação mais alta entre as séries diferenciadas sem defasagem. Porém, com defasagem de uma observação também há uma correlação significativa entre as séries. Tal correlação pode estar atrelada à não utilização do <em>just-in-time</em> em todas as etapas de produção. Por exemplo, peças estampadas da carroceria podem ficar em estoque dias ou semanas, de forma que, apesar de diariamente muitos veículos serem produzidos, o início da produção de parte da carroceria foi realizada há dias ou semanas.</p>
+r_{xy,k} = \frac{\sum_{t=k+1}^T (y_t-\bar{y})(x_{t-k}-\bar{x})}{\sqrt {\sum_{t=1}^T (y_t-\bar{y})^2} \sqrt {\sum_{t=1}^T (x_{t}-\bar{x})^2}}
+\tag{7.5}\]</span></span></p>
+<p>A <a href="#fig-ccdprodener" class="quarto-xref">Figura&nbsp;<span>7.13</span></a> apresenta o correlograma de correlação cruzada entre as séries da indústria automobilística de consumo de energia e produção com dupla diferenciação - simples e sazonal. A diferenciação é recomendada para avaliação da correlação cruzada, de forma a evitar correlações espúrias. Observa-se correlação mais alta entre as séries diferenciadas sem defasagem, <span class="math inline">\(k=0\)</span>. Também há correlação significativa na defasagem <span class="math inline">\(k=-1\)</span>. Como a função CCF calcula a correlação entre <span class="math inline">\(x_{t+k}\)</span> e <span class="math inline">\(y_t\)</span>, defasagens negativas indicam que a série regressora antecede a série de interesse. Ou seja, a produção de veículos de um mês, <span class="math inline">\(x''_{t-1}\)</span>, está relacionada ao consumo de energia do mês seguinte, <span class="math inline">\(y''_t\)</span>. Uma possível explicação está na forma de registro do consumo: os dados de consumo de energia elétrica são baseados no faturamento das distribuidoras, cujas leituras ocorrem em datas distribuídas ao longo do mês. Assim, parte da energia consumida na produção de um mês é registrada no mês seguinte.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-ccdprodener" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -650,7 +652,7 @@ Figura&nbsp;7.14: Correlação cruzada entre a variação das séries de Consumo
 </div>
 </div>
 </div>
-<p>Considernado o correlograma da <a href="#fig-ccdprodener" class="quarto-xref">Figura&nbsp;<span>7.13</span></a>, podem-se sugerir alguns modelos SARIMAx tentativos. É importante recordar que o erro <span class="math inline">\(\eta_t\)</span> é modelado por um processo ARIMA. Sugere-se tentar modelos parcimoniosos, isto é, que apresentem um número menor de parâmetros. Para este caso, tentar-se há, inicialmente, um modelo SARIMAx com 2 defasagens, denominado aqui sarimax012:</p>
+<p>Considerando o correlograma da <a href="#fig-ccdprodener" class="quarto-xref">Figura&nbsp;<span>7.13</span></a>, podem-se sugerir alguns modelos SARIMAx tentativos. É importante recordar que o erro <span class="math inline">\(\eta_t\)</span> é modelado por um processo ARIMA. Sugere-se tentar modelos parcimoniosos, isto é, que apresentem um número menor de parâmetros. Para este caso, tentar-se-á, inicialmente, um modelo SARIMAx com 2 defasagens, denominado aqui sarimax012:</p>
 <p><span class="math display">\[
 y_t = \beta_0 + \beta_1 x_t + \beta_2 x_{t-1} + \beta_3 x_{t-2} + \eta_t.
 \]</span></p>
@@ -739,14 +741,14 @@ sigma^2 estimated as 4,86e+08:  log likelihood=-1758,82
 AIC=3535,63   AICc=3536,87   BIC=3563,08</code></pre>
 </div>
 </div>
-<p>O modelo obtido pode ser expresso na <a href="#eq-sarima012" class="quarto-xref">Equação&nbsp;<span>7.5</span></a>, com <span class="math inline">\(\eta\)</span> seguindo um modelo autoregressivo de segunda ordem tanto para a tendência quanto para a sazonalidade, o que consiste em um modelo SARIMA<span class="math inline">\((2,0,0)(2,0,0)_{12}\)</span>. A série não foi diferenciada para modelagem. Pelo modelo, observa-se que não foi necessária, uma vez que <span class="math inline">\(d=D=0\)</span>, de forma que a ausência estacionariedade foi bem capturada pelo regressor. Entretanto, em outros casos onde o regressor não conseguir deixar o erro <span class="math inline">\(\eta\)</span> sem necessidade de defasagem, sugere-se realizar a modelagem com as séries diferenciadas.</p>
+<p>O modelo obtido pode ser expresso na <a href="#eq-sarima012" class="quarto-xref">Equação&nbsp;<span>7.6</span></a>, com <span class="math inline">\(\eta\)</span> seguindo um modelo autoregressivo de segunda ordem tanto para a parte não sazonal quanto para a sazonalidade, o que consiste em um modelo SARIMA<span class="math inline">\((2,0,0)(2,0,0)_{12}\)</span>. A série não foi diferenciada para modelagem. Pelo modelo, observa-se que não foi necessária, uma vez que <span class="math inline">\(d=D=0\)</span>, de forma que a ausência de estacionariedade foi bem capturada pelo regressor. Entretanto, em outros casos onde o regressor não conseguir deixar o erro <span class="math inline">\(\eta\)</span> sem necessidade de diferenciação, sugere-se realizar a modelagem com as séries diferenciadas.</p>
 <p><span id="eq-sarima012"><span class="math display">\[
 \begin{align}
-y_t =&amp; 323913{,}91 + 0{,}6637\, x_t + 0{,}5068\, x_{t-1} - 0{,}1080\, x_{t-2} + \eta_t \\
-\eta_t =&amp; 0{,}3849 \eta_{t-1} + 0{,}2165 \eta_{t-2} + 0{,}2995 \eta_{t-12} + 0{,}3529 \eta_{t-24} + \varepsilon_t
+y_t = 323913{,}91 + 0{,}6637\, x_t + 0{,}5068\, x_{t-1} - 0{,}1080\, x_{t-2} + \eta_t &amp;\\
+(1 - 0{,}3849B - 0{,}2165B^2)(1 - 0{,}2995B^{12} - 0{,}3529B^{24})\eta_t &amp;= \varepsilon_t
 \end{align}
-\tag{7.5}\]</span></span></p>
-<p>A <a href="#fig-resisarimax012" class="quarto-xref">Figura&nbsp;<span>7.15</span></a> expõe os gráficos de resíduos do modelo sarimax012. Observa-se Padrão aleatório, normalidade e ausência de autocorrelação, porém um desvio considerável devido à parada na produção dado a pandemia de COVID-19.</p>
+\tag{7.6}\]</span></span></p>
+<p>A <a href="#fig-resisarimax012" class="quarto-xref">Figura&nbsp;<span>7.15</span></a> expõe os gráficos de resíduos do modelo sarimax012. Observa-se padrão aleatório, normalidade e ausência de autocorrelação, porém um desvio considerável devido à parada na produção dada a pandemia de COVID-19.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-resisarimax012" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -776,7 +778,7 @@ Figura&nbsp;7.16: Previsão para o primeiro semestre de 2025 para o modelo sarim
 </div>
 </div>
 </div>
-<p>Na regressão dinâmica também é possível adicionar regressores binários (<em>dummy</em>). Para o exemplo da previsão do consumo de energia em função da produção de veículos com defasagem, pode-se observar pelas <a href="#fig-autoseries" class="quarto-xref">Figura&nbsp;<span>7.11</span></a> e <a href="#fig-autosersaz" class="quarto-xref">Figura&nbsp;<span>7.12</span></a> e, também, pelos resíduos do melhor modelo na <a href="#fig-resisarimax012" class="quarto-xref">Figura&nbsp;<span>7.15</span></a>, que, nos meses abril a junho de 2020, a produção e o consumo de energia foram baixíssimos, especialmente em abril, quando a produção parou devido à Pandemia de COVID19. A <a href="#tbl-resarimaxsdumm" class="quarto-xref">Tabela&nbsp;<span>7.5</span></a> apresenta o resultado do modelo sarimax012 com e sem a variável <em>dummy</em> definida conforme segue. Observa-se que o modelo com tal variável, sarimax012dummy, apresentou melhor ajuste.</p>
+<p>Na regressão dinâmica também é possível adicionar regressores binários (<em>dummy</em>). Para o exemplo da previsão do consumo de energia em função da produção de veículos com defasagem, pode-se observar pelas <a href="#fig-autoseries" class="quarto-xref">Figura&nbsp;<span>7.11</span></a> e <a href="#fig-autosersaz" class="quarto-xref">Figura&nbsp;<span>7.12</span></a> e, também, pelos resíduos do melhor modelo na <a href="#fig-resisarimax012" class="quarto-xref">Figura&nbsp;<span>7.15</span></a>, que, nos meses abril a junho de 2020, a produção e o consumo de energia foram baixíssimos, especialmente em abril, quando a produção parou devido à pandemia de COVID-19. A <a href="#tbl-resarimaxsdumm" class="quarto-xref">Tabela&nbsp;<span>7.5</span></a> apresenta o resultado do modelo sarimax012 com e sem a variável <em>dummy</em> definida conforme segue. Observa-se que o modelo com tal variável, sarimax012dummy, apresentou melhor ajuste.</p>
 <p><span class="math display">\[
 x_{t,\text{dummy}} =
 \begin{cases}
@@ -788,7 +790,7 @@ x_{t,\text{dummy}} =
 <div id="tbl-resarimaxsdumm" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resarimaxsdumm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;7.5: Resultados do modelo SARIMAx com e sem variável binária para os meses de parada na produção devido a pandemia
+Tabela&nbsp;7.5: Resultados do modelo SARIMAx com e sem variável binária para os meses de parada na produção devido à pandemia
 </figcaption>
 <div aria-describedby="tbl-resarimaxsdumm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -827,7 +829,7 @@ Tabela&nbsp;7.5: Resultados do modelo SARIMAx com e sem variável binária para 
 </figure>
 </div>
 </div>
-<p>A <a href="#fig-resisarimax012dum" class="quarto-xref">Figura&nbsp;<span>7.17</span></a> apresenta os gráficos de resíduos para o modelo sarimax012dummy. O tratamento da parada da produção devido a pandemia de COVID-19 com uma variável binária apresentou eficácia na redução do valor discrepante observado nos resíduos do modelo sarimax. Finalmente, a <a href="#tbl-lbox_auto" class="quarto-xref">Tabela&nbsp;<span>7.6</span></a> apresenta o resultado do teste de Ljung-Box para ambos os modelos, indicando ausência de autocorrelação residual.</p>
+<p>A <a href="#fig-resisarimax012dum" class="quarto-xref">Figura&nbsp;<span>7.17</span></a> apresenta os gráficos de resíduos para o modelo sarimax012dummy. O modelo apresentou 5 coeficientes, <span class="math inline">\(\phi_1,\phi_2,\phi_3,\Phi_1,\Phi_2\)</span>, sendo um SARIMA com especificação <span class="math inline">\((3,0,0)(2,0,0)_{12}\)</span> para tratar <span class="math inline">\(\eta_t\)</span>. O tratamento da parada da produção devido à pandemia de COVID-19 com uma variável binária apresentou eficácia na redução do valor discrepante observado nos resíduos do modelo sarimax. Finalmente, a <a href="#tbl-lbox_auto" class="quarto-xref">Tabela&nbsp;<span>7.6</span></a> apresenta o resultado do teste de Ljung-Box para ambos os modelos, indicando ausência de autocorrelação residual.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-resisarimax012dum" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -846,7 +848,7 @@ Figura&nbsp;7.17: Gráficos de resíduos do modelo sarimax012 com variável dumm
 <div id="tbl-lbox_auto" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lbox_auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;7.6: Teste de Ljung-Box para os resíduos do modelo sarimax012dummy
+Tabela&nbsp;7.6: Teste de Ljung-Box para os resíduos dos modelos sarimax012 e sarimax012dummy
 </figcaption>
 <div aria-describedby="tbl-lbox_auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -867,7 +869,7 @@ Tabela&nbsp;7.6: Teste de Ljung-Box para os resíduos do modelo sarimax012dummy
 <tr class="even">
 <td style="text-align: left;">sarimax012dummy</td>
 <td style="text-align: right;">16,54</td>
-<td style="text-align: right;">0,68</td>
+<td style="text-align: right;">0,62</td>
 </tr>
 </tbody>
 </table>
@@ -876,7 +878,7 @@ Tabela&nbsp;7.6: Teste de Ljung-Box para os resíduos do modelo sarimax012dummy
 </figure>
 </div>
 </div>
-<p>A <a href="#fig-predarimax012dum" class="quarto-xref">Figura&nbsp;<span>7.18</span></a> apresenta a previsão para primeiro semestre de 2025 para os modelos sarimax012 e sarimax012dummy. Para o modelo com a variável binária, é importante definir os valores desta, no caso <span class="math inline">\(x_{t,dummy} = 0\)</span>, uma vez que não houve pandemia no período.</p>
+<p>A <a href="#fig-predarimax012dum" class="quarto-xref">Figura&nbsp;<span>7.18</span></a> apresenta a previsão para o primeiro semestre de 2025 para os modelos sarimax012 e sarimax012dummy. Para o modelo com a variável binária, é importante definir os valores desta, no caso <span class="math inline">\(x_{t,dummy} = 0\)</span>, uma vez que não houve pandemia no período.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-predarimax012dum" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -894,8 +896,11 @@ Figura&nbsp;7.18: Previsão para o primeiro semestre de 2025 para os modelos sar
 </section>
 <section id="regressão-dinâmica-harmônica" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="regressão-dinâmica-harmônica"><span class="header-section-number">7.3</span> Regressão dinâmica harmônica</h2>
-<p>Uma possibilidade para casos com frequência horária ou menor, a regressão dinâmica harmônica considera termos estimados via série de Fourier. Modelos ARIMA e ETS tradicionais foram concebidos para considerar um número limitado de estações ou períodos sazonais, por exemplo, <span class="math inline">\(m=12\)</span> para séries anuais e <span class="math inline">\(m=4\)</span> para trimestrais. A regressão dinâmica harmônica é viável para séries longas, podendo aproximar séries que incluam simultaneamente sazonalidade de frequências dinstintas.</p>
-<p>Os dados de demanda de eletricidade do sudeste e centro oeste do Brasil anteriormente considerados na regressão dinâmica em função da temperatura foram considerados em frequência diária, sendo tomada a média do consumo em função da temperatura média. É possível trabalhar a mesma série disponível em frequência horária usando regressão dinâmica com termos de Fourier.</p>
+<p>Uma possibilidade para casos com frequência horária ou superior, a regressão dinâmica harmônica considera termos estimados via série de Fourier. Modelos ARIMA e ETS tradicionais foram concebidos para considerar um número limitado de estações ou períodos sazonais, por exemplo, <span class="math inline">\(m=12\)</span> para séries mensais e <span class="math inline">\(m=4\)</span> para trimestrais. A regressão dinâmica harmônica é viável para séries longas, podendo aproximar séries que incluam simultaneamente sazonalidade de frequências distintas. A <a href="#eq-fourierterms" class="quarto-xref">Equação&nbsp;<span>7.7</span></a> expõe um modelo com termos de Fourier, onde <span class="math inline">\(m\)</span> é o comprimento do período sazonal, <span class="math inline">\(K\)</span> é a ordem da série, isto é, o número de pares de seno e cosseno, e <span class="math inline">\(\alpha_j\)</span> e <span class="math inline">\(\gamma_j\)</span> são os coeficientes estimados para o harmônico <span class="math inline">\(j\)</span>. O erro, <span class="math inline">\(\eta_t\)</span>, segue um processo ARIMA.</p>
+<p><span id="eq-fourierterms"><span class="math display">\[
+y_t = \beta_0 + \sum_{j=1}^{K}\left[\alpha_j \operatorname{sen}\!\left(\frac{2\pi j t}{m}\right) + \gamma_j \cos\!\left(\frac{2\pi j t}{m}\right)\right] + \eta_t
+\tag{7.7}\]</span></span></p>
+<p>Os dados de geração de eletricidade do sudeste e centro oeste do Brasil anteriormente considerados na regressão dinâmica em função da temperatura foram considerados em frequência diária, sendo tomada a média do consumo em função da temperatura média. É possível trabalhar a mesma série disponível em frequência horária usando regressão dinâmica com termos de Fourier.</p>
 <p>A <a href="#fig-energia_hora" class="quarto-xref">Figura&nbsp;<span>7.19</span></a> expõe a série temporal de geração de energia hidráulica para o sudeste e centro oeste do Brasil no ano de 2023 com frequência horária. Tal série apresenta 8760 observações.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -911,7 +916,7 @@ Figura&nbsp;7.19: Série temporal com frequência horária de geração de energ
 </div>
 </div>
 </div>
-<p>A <a href="#fig-en_temp_saz1d" class="quarto-xref">Figura&nbsp;<span>7.20</span></a> expõe o gráfico de sazonalidade diária para as séries de consumo de energia elétrica hidráulica e de temperatura para o sudeste e centro oeste do Brasil. Observa-se ciclos muito similares para ambas as séries, com mínima pela manhã e máxima a tarde. Já a <a href="#fig-en_temp_saz1dm" class="quarto-xref">Figura&nbsp;<span>7.21</span></a> expõe outro gráfico sazonal com cada mês em um painel. É possível notar a sazonalidade diária, além da tendência da temperatura e do consumo de energia segundo as estações do ano.</p>
+<p>A <a href="#fig-en_temp_saz1d" class="quarto-xref">Figura&nbsp;<span>7.20</span></a> expõe o gráfico de sazonalidade diária para as séries de consumo de energia elétrica hidráulica e de temperatura para o sudeste e centro oeste do Brasil. Observa-se ciclos muito similares para ambas as séries, com mínima pela manhã e máxima à tarde. Já a <a href="#fig-en_temp_saz1dm" class="quarto-xref">Figura&nbsp;<span>7.21</span></a> expõe outro gráfico sazonal com cada mês em um painel. É possível notar a sazonalidade diária, além da tendência da temperatura e do consumo de energia segundo as estações do ano.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-en_temp_saz1d" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -940,7 +945,7 @@ Figura&nbsp;7.21: Gráfico de sazonalidade diária/mensal para temperatura e ene
 </div>
 </div>
 </div>
-<p>A <a href="#tbl-din_elet_four" class="quarto-xref">Tabela&nbsp;<span>7.7</span></a> expõe os resultados de ajuste de seis modelos de regressão dinâmica harmônica para a série de demanda de eletricidade do sudeste e centro oeste do Brasil considerando de 1 a 6 termos de Fourier. Observa-se que a adição de mais termos melhora o ajuste do modelo.</p>
+<p>A <a href="#tbl-din_elet_four" class="quarto-xref">Tabela&nbsp;<span>7.7</span></a> expõe os resultados de ajuste de seis modelos de regressão dinâmica harmônica para a série de geração de eletricidade hidráulica do sudeste e centro oeste do Brasil, considerando séries de Fourier de ordem <span class="math inline">\(K = 1\)</span> a <span class="math inline">\(K = 6\)</span>, isto é, de 1 a 6 pares de termos de seno e cosseno. Só foi considerada a sazonalidade diária. Entretanto,</p>
 <div class="cell">
 <div id="tbl-din_elet_four" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1016,7 +1021,7 @@ Tabela&nbsp;7.7: Modelos de regressão dinâmica harmônica para a série de ger
 </figure>
 </div>
 </div>
-<p>A <a href="#fig-elet_four_fc" class="quarto-xref">Figura&nbsp;<span>7.22</span></a> plota a previsão uma semana a frente para os modelos obtidos. Os dados foram plotados de Setembro em diante para facilitar a visualização.</p>
+<p>A <a href="#fig-elet_four_fc" class="quarto-xref">Figura&nbsp;<span>7.22</span></a> plota a previsão uma semana à frente para os modelos obtidos. Os dados foram plotados de setembro em diante para facilitar a visualização.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-elet_four_fc" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1031,7 +1036,7 @@ Figura&nbsp;7.22: Previsão uma semana a frente para os modelos de regressão di
 </div>
 </div>
 </div>
-<p>A <a href="#tbl-din_elet_fc" class="quarto-xref">Tabela&nbsp;<span>7.8</span></a> plota o desempenho obtido para a previsão uma semana a frente considerando os modelos de regressão dinâmica harmônica. Observa-se que o modelo com “K = 3” termos apresentou melhor resultado.</p>
+<p>A <a href="#tbl-din_elet_fc" class="quarto-xref">Tabela&nbsp;<span>7.8</span></a> apresenta o desempenho obtido para a previsão uma semana a frente considerando os modelos de regressão dinâmica harmônica. Observa-se que o modelo com ordem <span class="math inline">\(K = 3\)</span> apresentou melhor resultado.</p>
 <div class="cell">
 <div id="tbl-din_elet_fc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1525,8 +1530,8 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./ST6.html" class="pagination-link" aria-label="Modelos auto-regressivos integrados de médias móveis (ARIMA)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos auto-regressivos integrados de médias móveis (ARIMA)</span></span>
+      <a href="./ST6.html" class="pagination-link" aria-label="Modelos autorregressivos integrados de médias móveis (ARIMA)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos autorregressivos integrados de médias móveis (ARIMA)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
