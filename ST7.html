@@ -21,6 +21,40 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -226,6 +260,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#modelos-com-defasagem-distribuída" id="toc-modelos-com-defasagem-distribuída" class="nav-link" data-scroll-target="#modelos-com-defasagem-distribuída"><span class="header-section-number">7.2</span> Modelos com defasagem distribuída</a></li>
   <li><a href="#regressão-dinâmica-harmônica" id="toc-regressão-dinâmica-harmônica" class="nav-link" data-scroll-target="#regressão-dinâmica-harmônica"><span class="header-section-number">7.3</span> Regressão dinâmica harmônica</a></li>
+  <li><a href="#implementações-em-r" id="toc-implementações-em-r" class="nav-link" data-scroll-target="#implementações-em-r"><span class="header-section-number">7.4</span> Implementações em R</a></li>
   </ul>
 </nav>
     </div>
@@ -297,11 +332,11 @@ sigma^2 estimated as 7374424:  log likelihood=-3208,93
 AIC=6433,85   AICc=6434,28   BIC=6464,58</code></pre>
 </div>
 </div>
-<p>O modelo obtido pode ser expresso conforme segue.</p>
+<p>O modelo obtido pode ser expresso conforme segue. É importante dizer que o erro padrão para o cofeiciente da temperatura foi 106,58, de forma que vale a pena avaliar o modelo sem a temperatura, isto é o modelo ARIMA sem a série exógena.</p>
 <p><span class="math display">\[
 \begin{align}
-y_t &amp;= 62{,}7853x_t + \eta_t\\
-(1-1{,}76B+0{,}96B^2-0{,}19B^3)(1+0{,}0487B^{7})\eta_t &amp;= (1+0{,}8358B)( 1+0{,}9290B^{7})\varepsilon_t
+y_t &amp;= 201{,}89\,x_t + \eta_t\\
+(1-1{,}1881B+0{,}9818B^2-0{,}5842B^3)(1-B^{7})\eta_t &amp;= (1-0{,}2459B+0{,}5420B^2)(1-0{,}8142B^{7})\varepsilon_t
 \end{align}
 \]</span></p>
 <p>Os resíduos do modelo ARIMA, <span class="math inline">\(\varepsilon_t\)</span> devem apresentar padrão de ruído branco. Já os de regressão, <span class="math inline">\(\eta_t\)</span>, não apresentam pressuposição. A <a href="#fig-resireg" class="quarto-xref">Figura&nbsp;<span>7.2</span></a> apresenta os gráficos de resíduos para <span class="math inline">\(\eta_t\)</span>. Observa-se autocorrelação e padrão de sazonalidade semanal.</p>
@@ -900,6 +935,7 @@ Figura&nbsp;7.18: Previsão para o primeiro semestre de 2025 para os modelos sar
 <p><span id="eq-fourierterms"><span class="math display">\[
 y_t = \beta_0 + \sum_{j=1}^{K}\left[\alpha_j \operatorname{sen}\!\left(\frac{2\pi j t}{m}\right) + \gamma_j \cos\!\left(\frac{2\pi j t}{m}\right)\right] + \eta_t
 \tag{7.7}\]</span></span></p>
+<p>Cada termo de seno e cosseno de mesma frequência compõe um harmônico. O primeiro harmônico (<span class="math inline">\(j=1\)</span>) completa um ciclo por período sazonal; no caso da sazonalidade diária, representa uma única onda ao longo das 24 horas, descrevendo o padrão geral de mínimo e máximo do dia. O segundo harmônico (<span class="math inline">\(j=2\)</span>) completa dois ciclos no mesmo período, isto é, uma onda a cada 12 horas, permitindo representar, por exemplo, dois picos diários. De forma geral, o harmônico <span class="math inline">\(j\)</span> tem período <span class="math inline">\(m/j\)</span> e captura variações cada vez mais curtas. A soma dos <span class="math inline">\(K\)</span> harmônicos, com amplitudes e fases definidas pelos coeficientes <span class="math inline">\(\alpha_j\)</span> e <span class="math inline">\(\gamma_j\)</span>, aproxima o padrão sazonal: quanto maior <span class="math inline">\(K\)</span>, mais detalhes podem ser reproduzidos, ao custo de mais parâmetros.</p>
 <p>Os dados de geração de eletricidade do sudeste e centro oeste do Brasil anteriormente considerados na regressão dinâmica em função da temperatura foram considerados em frequência diária, sendo tomada a média do consumo em função da temperatura média. É possível trabalhar a mesma série disponível em frequência horária usando regressão dinâmica com termos de Fourier.</p>
 <p>A <a href="#fig-energia_hora" class="quarto-xref">Figura&nbsp;<span>7.19</span></a> expõe a série temporal de geração de energia hidráulica para o sudeste e centro oeste do Brasil no ano de 2023 com frequência horária. Tal série apresenta 8760 observações.</p>
 <div class="cell">
@@ -916,7 +952,7 @@ Figura&nbsp;7.19: Série temporal com frequência horária de geração de energ
 </div>
 </div>
 </div>
-<p>A <a href="#fig-en_temp_saz1d" class="quarto-xref">Figura&nbsp;<span>7.20</span></a> expõe o gráfico de sazonalidade diária para as séries de consumo de energia elétrica hidráulica e de temperatura para o sudeste e centro oeste do Brasil. Observa-se ciclos muito similares para ambas as séries, com mínima pela manhã e máxima à tarde. Já a <a href="#fig-en_temp_saz1dm" class="quarto-xref">Figura&nbsp;<span>7.21</span></a> expõe outro gráfico sazonal com cada mês em um painel. É possível notar a sazonalidade diária, além da tendência da temperatura e do consumo de energia segundo as estações do ano.</p>
+<p>A <a href="#fig-en_temp_saz1d" class="quarto-xref">Figura&nbsp;<span>7.20</span></a> expõe o gráfico de sazonalidade diária para as séries de consumo de energia elétrica hidráulica e de temperatura para o sudeste e centro oeste do Brasil. Observa-se ciclos muito similares para ambas as séries, com mínima pela manhã e máxima à tarde. Já a <a href="#fig-en_temp_saz1dm" class="quarto-xref">Figura&nbsp;<span>7.21</span></a> expõe outro gráfico sazonal semanal. É possível notar a sazonalidade diária, além da tendência da temperatura e do consumo de energia segundo as estações do ano. A sazonalidade semanal ocorre na série de geração de energia devido a menor demanda energética nos fins de semana.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-en_temp_saz1d" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -939,13 +975,13 @@ Figura&nbsp;7.20: Gráfico de sazonalidade diária para temperatura e energia hi
 <img src="ST7_files/figure-html/fig-en_temp_saz1dm-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-en_temp_saz1dm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.21: Gráfico de sazonalidade diária/mensal para temperatura e energia hidráulica no sudeste e centro oeste
+Figura&nbsp;7.21: Gráfico de sazonalidade semanal para temperatura e energia hidráulica no sudeste e centro oeste
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>A <a href="#tbl-din_elet_four" class="quarto-xref">Tabela&nbsp;<span>7.7</span></a> expõe os resultados de ajuste de seis modelos de regressão dinâmica harmônica para a série de geração de eletricidade hidráulica do sudeste e centro oeste do Brasil, considerando séries de Fourier de ordem <span class="math inline">\(K = 1\)</span> a <span class="math inline">\(K = 6\)</span>, isto é, de 1 a 6 pares de termos de seno e cosseno. Só foi considerada a sazonalidade diária. Entretanto,</p>
+<p>A <a href="#tbl-din_elet_four" class="quarto-xref">Tabela&nbsp;<span>7.7</span></a> expõe os resultados de ajuste de treino de seis modelos de regressão dinâmica harmônica para a série de geração de eletricidade hidráulica do sudeste e centro oeste do Brasil, considerando séries de Fourier de ordem <span class="math inline">\(K = 1\)</span> a <span class="math inline">\(K = 6\)</span>, isto é, de 1 a 6 pares de termos de seno e cosseno. Além dos termos de Fourier para a sazonalidade diária, de ordem <span class="math inline">\(K = 1\)</span> a <span class="math inline">\(K = 6\)</span>, todos os modelos incluem termos de ordem <span class="math inline">\(K = 3\)</span> para a sazonalidade semanal, associada à menor demanda nos fins de semana. A ordem semanal deve ser menor que 7, uma vez que o sétimo harmônico semanal coincide com o primeiro harmônico diário. Observa-se que o AICc cai a cada grau adicionado para tratar a sazonalidade diária.</p>
 <div class="cell">
 <div id="tbl-din_elet_four" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -968,51 +1004,51 @@ Tabela&nbsp;7.7: Modelos de regressão dinâmica harmônica para a série de ger
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">K = 1</td>
-<td style="text-align: right;">0,0009581</td>
-<td style="text-align: right;">14167,48</td>
-<td style="text-align: right;">-28316,96</td>
-<td style="text-align: right;">-28316,94</td>
-<td style="text-align: right;">-28255,42</td>
+<td style="text-align: right;">0,0008747</td>
+<td style="text-align: right;">14483,88</td>
+<td style="text-align: right;">-28937,75</td>
+<td style="text-align: right;">-28937,68</td>
+<td style="text-align: right;">-28835,19</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">K = 2</td>
-<td style="text-align: right;">0,0007851</td>
-<td style="text-align: right;">14853,98</td>
-<td style="text-align: right;">-29687,96</td>
-<td style="text-align: right;">-29687,93</td>
-<td style="text-align: right;">-29619,59</td>
+<td style="text-align: right;">0,0007626</td>
+<td style="text-align: right;">14957,20</td>
+<td style="text-align: right;">-29880,41</td>
+<td style="text-align: right;">-29880,32</td>
+<td style="text-align: right;">-29764,17</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">K = 3</td>
-<td style="text-align: right;">0,0007842</td>
-<td style="text-align: right;">14858,91</td>
-<td style="text-align: right;">-29693,83</td>
-<td style="text-align: right;">-29693,78</td>
-<td style="text-align: right;">-29611,78</td>
+<td style="text-align: right;">0,0007619</td>
+<td style="text-align: right;">14961,41</td>
+<td style="text-align: right;">-29884,83</td>
+<td style="text-align: right;">-29884,72</td>
+<td style="text-align: right;">-29754,92</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">K = 4</td>
-<td style="text-align: right;">0,0007631</td>
-<td style="text-align: right;">14953,72</td>
-<td style="text-align: right;">-29879,44</td>
-<td style="text-align: right;">-29879,38</td>
-<td style="text-align: right;">-29783,72</td>
+<td style="text-align: right;">0,0007410</td>
+<td style="text-align: right;">15058,55</td>
+<td style="text-align: right;">-30075,10</td>
+<td style="text-align: right;">-30074,97</td>
+<td style="text-align: right;">-29931,51</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">K = 5</td>
-<td style="text-align: right;">0,0007624</td>
-<td style="text-align: right;">14958,10</td>
-<td style="text-align: right;">-29884,21</td>
-<td style="text-align: right;">-29884,13</td>
-<td style="text-align: right;">-29774,81</td>
+<td style="text-align: right;">0,0007399</td>
+<td style="text-align: right;">15064,41</td>
+<td style="text-align: right;">-30082,82</td>
+<td style="text-align: right;">-30082,66</td>
+<td style="text-align: right;">-29925,56</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">K = 6</td>
-<td style="text-align: right;">0,0006653</td>
-<td style="text-align: right;">15428,40</td>
-<td style="text-align: right;">-30818,80</td>
-<td style="text-align: right;">-30818,69</td>
-<td style="text-align: right;">-30688,89</td>
+<td style="text-align: right;">0,0006467</td>
+<td style="text-align: right;">15529,01</td>
+<td style="text-align: right;">-31008,01</td>
+<td style="text-align: right;">-31007,82</td>
+<td style="text-align: right;">-30837,07</td>
 </tr>
 </tbody>
 </table>
@@ -1036,7 +1072,7 @@ Figura&nbsp;7.22: Previsão uma semana a frente para os modelos de regressão di
 </div>
 </div>
 </div>
-<p>A <a href="#tbl-din_elet_fc" class="quarto-xref">Tabela&nbsp;<span>7.8</span></a> apresenta o desempenho obtido para a previsão uma semana a frente considerando os modelos de regressão dinâmica harmônica. Observa-se que o modelo com ordem <span class="math inline">\(K = 3\)</span> apresentou melhor resultado.</p>
+<p>A <a href="#tbl-din_elet_fc" class="quarto-xref">Tabela&nbsp;<span>7.8</span></a> apresenta o desempenho obtido para a previsão uma semana a frente considerando os modelos de regressão dinâmica harmônica. Observa-se que o modelo com ordem <span class="math inline">\(K = 6\)</span> apresentou melhor resultado de teste, confirmando o já observado no treino.</p>
 <div class="cell">
 <div id="tbl-din_elet_fc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1057,39 +1093,39 @@ Tabela&nbsp;7.8: Desempenho dos modelos de regressão dinâmica harmônica para 
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">K = 1</td>
-<td style="text-align: right;">8424,605</td>
-<td style="text-align: right;">7295,301</td>
-<td style="text-align: right;">15,57196</td>
+<td style="text-align: right;">4649,163</td>
+<td style="text-align: right;">3749,588</td>
+<td style="text-align: right;">8,243212</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">K = 2</td>
-<td style="text-align: right;">6511,291</td>
-<td style="text-align: right;">5433,725</td>
-<td style="text-align: right;">12,57678</td>
+<td style="text-align: right;">3901,216</td>
+<td style="text-align: right;">3119,629</td>
+<td style="text-align: right;">7,235981</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">K = 3</td>
-<td style="text-align: right;">6520,130</td>
-<td style="text-align: right;">5441,139</td>
-<td style="text-align: right;">12,58419</td>
+<td style="text-align: right;">3906,700</td>
+<td style="text-align: right;">3127,327</td>
+<td style="text-align: right;">7,255189</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">K = 4</td>
-<td style="text-align: right;">6534,698</td>
-<td style="text-align: right;">5499,981</td>
-<td style="text-align: right;">12,62594</td>
+<td style="text-align: right;">3921,263</td>
+<td style="text-align: right;">3189,183</td>
+<td style="text-align: right;">7,295492</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">K = 5</td>
-<td style="text-align: right;">6547,457</td>
-<td style="text-align: right;">5513,284</td>
-<td style="text-align: right;">12,63231</td>
+<td style="text-align: right;">3925,890</td>
+<td style="text-align: right;">3193,733</td>
+<td style="text-align: right;">7,296423</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">K = 6</td>
-<td style="text-align: right;">6512,690</td>
-<td style="text-align: right;">5468,527</td>
-<td style="text-align: right;">12,59147</td>
+<td style="text-align: right;">3865,883</td>
+<td style="text-align: right;">3086,548</td>
+<td style="text-align: right;">7,218712</td>
 </tr>
 </tbody>
 </table>
@@ -1097,6 +1133,374 @@ Tabela&nbsp;7.8: Desempenho dos modelos de regressão dinâmica harmônica para 
 </div>
 </figure>
 </div>
+</div>
+</section>
+<section id="implementações-em-r" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="implementações-em-r"><span class="header-section-number">7.4</span> Implementações em R</h2>
+<p>A seguir são apresentadas boa parte das implementações na linguagem R para obter os dados, gráficos e análises expostos no presente capítulo.</p>
+<p>Carregando pacotes.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tsibble)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fable)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fabletools)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(feasts)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtime)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ipeadatar)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Leitura da série horária de geração de energia elétrica no ano de 2023 e seleção da geração hidráulica.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>energia_2023 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"energia_2023_sin.csv"</span>, <span class="at">header =</span> T)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>energia_2023_ts <span class="ot">&lt;-</span> energia_2023 <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">data =</span> <span class="fu">as.POSIXct</span>(data, <span class="at">format =</span> <span class="st">"%Y-%m-%d %H:%M:%S"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">!</span>data, <span class="at">names_to =</span> <span class="st">"tipo"</span>, <span class="at">values_to =</span> <span class="st">"energia"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tsibble</span>(<span class="at">index =</span> data, <span class="at">key =</span> tipo)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>energia_elet <span class="ot">&lt;-</span> energia_2023_ts <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(tipo <span class="sc">==</span> <span class="st">"hidraulica"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">!</span>tipo) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Data =</span> data, <span class="at">value =</span> energia)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Leitura da série horária de temperatura de Uberlândia.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>t_uber <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"t_uber.csv"</span>, <span class="at">header =</span> T)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>temp_uber <span class="ot">&lt;-</span> t_uber <span class="sc">|&gt;</span> </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Data =</span> <span class="fu">as.POSIXct</span>(<span class="fu">paste</span>(Data, Hora), </span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                           <span class="at">format =</span> <span class="st">"%d/%m/%Y %H"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">!</span>Hora)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Unindo as séries de temperatura e de geração hidráulica em um mesmo <code>tsibble</code>, com a variável <code>name</code> como chave.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>temp_elet <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">as_tibble</span>(temp_uber), </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">as_tibble</span>(energia_elet)) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"temperatura"</span>, <span class="fu">nrow</span>(temp_uber)),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">rep</span>(<span class="st">"hidraulica"</span>, <span class="fu">nrow</span>(energia_elet)))) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tsibble</span>(<span class="at">index =</span> Data, <span class="at">key =</span> name)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Obtendo as médias diárias das séries. A função <code>index_by</code> agrupa as observações segundo o novo índice temporal, no caso o dia, e <code>summarise</code> calcula a média de cada dia.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>temp_elet_day <span class="ot">&lt;-</span> temp_elet <span class="sc">|&gt;</span> </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(name) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">index_by</span>(<span class="at">day =</span> <span class="sc">~</span> <span class="fu">as.Date</span>(.)) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">value =</span> <span class="fu">mean</span>(value, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Plotando as séries diárias em painéis distintos.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>temp_elet_day <span class="sc">|&gt;</span> </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(value) <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> name, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">colour =</span> <span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Modelo de regressão dinâmica para a geração hidráulica em função da temperatura, considerando dados até 17/12/2023. Na função <code>ARIMA</code>, a série exógena é incluída após o <code>~</code>, e a ordem do modelo ARIMA para o erro é selecionada automaticamente.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> temp_elet_day <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> name, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="sc">~</span> <span class="st">"2023-12-17"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model</span>(<span class="fu">ARIMA</span>(hidraulica <span class="sc">~</span> temperatura))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">report</span>(fit)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Modelo ARIMA sem a série exógena, para comparação.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fit_sem_temp <span class="ot">&lt;-</span> temp_elet_day <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> name, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="sc">~</span> <span class="st">"2023-12-17"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model</span>(<span class="fu">ARIMA</span>(hidraulica))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">report</span>(fit_sem_temp)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Gráficos dos resíduos da regressão, <span class="math inline">\(\eta_t\)</span>, usando o argumento <code>type = "regression"</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fit <span class="sc">|&gt;</span> </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_tsresiduals</span>(<span class="at">type =</span> <span class="st">"regression"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Gráficos dos resíduos do modelo ARIMA, <span class="math inline">\(\varepsilon_t\)</span>, que devem se comportar como ruído branco.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fit <span class="sc">|&gt;</span> </span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_tsresiduals</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Teste de Ljung-Box para os resíduos <span class="math inline">\(\varepsilon_t\)</span>, com 6 graus de liberdade, correspondentes aos coeficientes do modelo ARIMA do erro.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(fit) <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">features</span>(.innov, ljung_box, <span class="at">dof =</span> <span class="dv">6</span>, <span class="at">lag =</span> <span class="dv">72</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Plotando os valores observados e ajustados.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(fit) <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> day)) <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> hidraulica, <span class="at">colour =</span> <span class="st">"Observado"</span>)) <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> .fitted, <span class="at">colour =</span> <span class="st">"Ajustado"</span>)) <span class="sc">+</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"MWh"</span>, <span class="at">x =</span> <span class="st">""</span>, <span class="at">title =</span> <span class="st">"Geração de energia hidráulica"</span>) <span class="sc">+</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Observado =</span> <span class="st">"grey"</span>, <span class="at">Ajustado =</span> <span class="st">"slateblue"</span>)) <span class="sc">+</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">colour =</span> <span class="fu">guide_legend</span>(<span class="at">title =</span> <span class="cn">NULL</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Previsão para as duas últimas semanas de 2023. Na regressão dinâmica, a previsão requer os valores futuros da série exógena, que são passados à função <code>forecast</code> por meio de um <code>tsibble</code> com o período desejado.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>energia_future <span class="ot">&lt;-</span> temp_elet_day <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> name, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="st">"2023-12-18"</span> <span class="sc">~</span> .) </span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">forecast</span>(fit, energia_future) <span class="sc">|&gt;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(temp_elet_day <span class="sc">|&gt;</span> </span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>             <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> name, <span class="at">values_from =</span> value))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Séries de área plantada e de produção de grãos obtidas do Ipeadata.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>graos_plan <span class="ot">&lt;-</span> <span class="fu">ipeadata</span>(<span class="st">"DEPAE_SAFRAAREA"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>graos_prod <span class="ot">&lt;-</span> <span class="fu">ipeadata</span>(<span class="st">"DEPAE_SAFRA"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>graos <span class="ot">&lt;-</span> <span class="fu">tsibble</span>(<span class="at">valor =</span> <span class="fu">c</span>(graos_plan<span class="sc">$</span>value, graos_prod<span class="sc">$</span>value),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">data =</span> <span class="fu">year</span>(<span class="fu">c</span>(graos_plan<span class="sc">$</span>date, graos_prod<span class="sc">$</span>date)),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">name =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"area_plantada"</span>, <span class="fu">nrow</span>(graos_plan)),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>                          <span class="fu">rep</span>(<span class="st">"producao"</span>, <span class="fu">nrow</span>(graos_prod))),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>                 <span class="at">key =</span> name, <span class="at">index =</span> data) <span class="sc">|&gt;</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="sc">~</span> <span class="st">"2024"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>graos <span class="sc">|&gt;</span> </span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(valor) <span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> name, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span> </span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">colour =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">""</span>, <span class="at">x =</span> <span class="st">""</span>, <span class="at">title =</span> <span class="st">"Produção de grãos no Brasil"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Modelo de regressão dinâmica para a produção de grãos em função da área plantada, considerando dados até 2019.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fit1 <span class="ot">&lt;-</span> graos <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> name, <span class="at">values_from =</span> valor) <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(data <span class="sc">&lt;</span> <span class="dv">2020</span>) <span class="sc">|&gt;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model</span>(<span class="fu">ARIMA</span>(producao <span class="sc">~</span> area_plantada))</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">report</span>(fit1)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Plotando os resíduos da regressão e do modelo ARIMA no mesmo gráfico.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Resíduos da regressão</span><span class="st">`</span> <span class="ot">=</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">as_tibble</span>(<span class="fu">residuals</span>(fit1, <span class="at">type =</span> <span class="st">"regression"</span>)),</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Resíduos ARIMA</span><span class="st">`</span> <span class="ot">=</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">as_tibble</span>(<span class="fu">residuals</span>(fit1, <span class="at">type =</span> <span class="st">"innovation"</span>)),</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.id =</span> <span class="st">"type"</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">type =</span> <span class="fu">factor</span>(type, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Resíduos da regressão"</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>                                        <span class="st">"Resíduos ARIMA"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> data, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="fu">vars</span>(type))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Gráficos dos resíduos do modelo ARIMA e teste de Ljung-Box, com um grau de liberdade, pois o erro segue um modelo <span class="math inline">\(ARIMA(1,1,0)\)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fit1 <span class="sc">|&gt;</span> </span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_tsresiduals</span>()</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(fit1) <span class="sc">|&gt;</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">features</span>(.innov, ljung_box, <span class="at">dof =</span> <span class="dv">1</span>, <span class="at">lag =</span> <span class="dv">10</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Valores observados e ajustados.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(fit1) <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> data)) <span class="sc">+</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> producao, <span class="at">colour =</span> <span class="st">"Observado"</span>)) <span class="sc">+</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> .fitted, <span class="at">colour =</span> <span class="st">"Ajustado"</span>)) <span class="sc">+</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"mil t"</span>, <span class="at">x =</span> <span class="st">""</span>, <span class="at">title =</span> <span class="st">"Produção de grãos"</span>) <span class="sc">+</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Observado =</span> <span class="st">"grey"</span>, <span class="at">Ajustado =</span> <span class="st">"slateblue"</span>)) <span class="sc">+</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">colour =</span> <span class="fu">guide_legend</span>(<span class="at">title =</span> <span class="cn">NULL</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Previsão de 2020 a 2024, usando os valores observados da área plantada no período.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>graos_future <span class="ot">&lt;-</span> graos <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> name, <span class="at">values_from =</span> valor) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="st">"2020"</span> <span class="sc">~</span> .) </span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">forecast</span>(fit1, graos_future) <span class="sc">|&gt;</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(graos <span class="sc">|&gt;</span> </span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>             <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> name, <span class="at">values_from =</span> valor))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Séries de produção de veículos, emplacamentos e consumo de energia da indústria automobilística. A função <code>parse_date_time</code> converte as datas no formato mês abreviado e ano, como “jan-12”.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>ind_auto <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"industria_auto.csv"</span>, <span class="at">header =</span> T)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>ind_auto <span class="ot">&lt;-</span> ind_auto <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">data =</span> <span class="fu">yearmonth</span>(<span class="fu">parse_date_time</span>(data, <span class="at">orders =</span> <span class="st">"b-y"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(energia<span class="sc">:</span>producao, <span class="at">names_to =</span> <span class="st">"serie"</span>, <span class="at">values_to =</span> <span class="st">"valor"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tsibble</span>(<span class="at">index =</span> data, <span class="at">key =</span> serie)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(valor) <span class="sc">+</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> serie, <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span> </span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">colour =</span> <span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Gráficos sazonais.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_season</span>(valor)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Teste de KPSS para as três séries.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">features</span>(valor, <span class="at">features =</span> unitroot_kpss)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Correlograma de correlação cruzada entre as séries de energia e produção com diferenciação simples e sazonal. Na função <code>CCF</code>, a primeira série é a de interesse, <span class="math inline">\(y_t\)</span>, e a segunda é a regressora, <span class="math inline">\(x_t\)</span>. Defasagens negativas indicam que a regressora antecede a série de interesse.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> serie, <span class="at">values_from =</span> valor) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">energia =</span> energia <span class="sc">|&gt;</span> <span class="fu">difference</span>() <span class="sc">|&gt;</span> <span class="fu">difference</span>(<span class="at">lag =</span> <span class="dv">12</span>),</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">producao =</span> producao <span class="sc">|&gt;</span> <span class="fu">difference</span>() <span class="sc">|&gt;</span> <span class="fu">difference</span>(<span class="at">lag =</span> <span class="dv">12</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">CCF</span>(energia, producao) <span class="sc">|&gt;</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>() </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Modelos SARIMAx com zero, uma e duas defasagens da produção, além do SARIMA sem regressor. Regressores defasados são incluídos com a função <code>lag</code>. As duas primeiras observações de energia são substituídas por <code>NA</code> para que todos os modelos sejam estimados com a mesma amostra, permitindo a comparação via AICc.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>fit_auto <span class="ot">&lt;-</span> ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> serie, <span class="at">values_from =</span> valor) <span class="sc">|&gt;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="sc">~</span> <span class="st">"2024-12"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">energia =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="cn">NA</span>, <span class="dv">2</span>), energia[<span class="dv">3</span><span class="sc">:</span><span class="fu">length</span>(energia)])) <span class="sc">|&gt;</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model</span>(<span class="at">sarimax012 =</span> <span class="fu">ARIMA</span>(energia <span class="sc">~</span> producao <span class="sc">+</span> <span class="fu">lag</span>(producao) <span class="sc">+</span> <span class="fu">lag</span>(producao, <span class="dv">2</span>)),</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">sarimax01 =</span> <span class="fu">ARIMA</span>(energia <span class="sc">~</span> producao <span class="sc">+</span> <span class="fu">lag</span>(producao)),</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">sarimax0 =</span> <span class="fu">ARIMA</span>(energia <span class="sc">~</span> producao),</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">sarima =</span> <span class="fu">ARIMA</span>(energia))</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(fit_auto) <span class="sc">|&gt;</span> </span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(.model<span class="sc">:</span>BIC) <span class="sc">|&gt;</span></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(AICc)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Reestimando o melhor modelo com todos os dados de treino.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>fit_auto_best <span class="ot">&lt;-</span> ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> serie, <span class="at">values_from =</span> valor) <span class="sc">|&gt;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="sc">~</span> <span class="st">"2024-12"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model</span>(<span class="at">sarimax012 =</span> <span class="fu">ARIMA</span>(energia <span class="sc">~</span> producao <span class="sc">+</span> <span class="fu">lag</span>(producao) <span class="sc">+</span> <span class="fu">lag</span>(producao, <span class="dv">2</span>)))</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="fu">report</span>(fit_auto_best)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Gráficos de resíduos do modelo.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>fit_auto_best <span class="sc">|&gt;</span> </span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_tsresiduals</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Previsão para o primeiro semestre de 2025, com os valores observados da produção no período.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>auto_future <span class="ot">&lt;-</span> ind_auto <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> serie, <span class="at">values_from =</span> valor) <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="st">"2025-01"</span> <span class="sc">~</span> .) </span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="fu">forecast</span>(fit_auto_best, auto_future) <span class="sc">|&gt;</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>             <span class="fu">filter_index</span>(<span class="st">"2020-01"</span> <span class="sc">~</span> .) <span class="sc">|&gt;</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>             <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> serie, <span class="at">values_from =</span> valor))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Criando a variável binária para os meses de parada da produção devido à pandemia, de abril a junho de 2020.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>ind_auto <span class="ot">&lt;-</span> ind_auto <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">parada_covid =</span> <span class="fu">if_else</span>(data <span class="sc">&gt;=</span> <span class="fu">yearmonth</span>(<span class="st">"2020-04"</span>) <span class="sc">&amp;</span> </span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>                                  data <span class="sc">&lt;=</span> <span class="fu">yearmonth</span>(<span class="st">"2020-06"</span>), </span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>                                <span class="dv">1</span>, <span class="dv">0</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Modelos sarimax012 com e sem a variável binária.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>fit_auto2 <span class="ot">&lt;-</span> ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> serie, <span class="at">values_from =</span> valor) <span class="sc">|&gt;</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="sc">~</span> <span class="st">"2024-12"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">model</span>(<span class="at">sarimax012 =</span> <span class="fu">ARIMA</span>(energia <span class="sc">~</span> producao <span class="sc">+</span> <span class="fu">lag</span>(producao) <span class="sc">+</span> <span class="fu">lag</span>(producao, <span class="dv">2</span>)),</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">sarimax012dummy =</span> <span class="fu">ARIMA</span>(energia <span class="sc">~</span> producao <span class="sc">+</span> <span class="fu">lag</span>(producao) <span class="sc">+</span> </span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>                                  <span class="fu">lag</span>(producao, <span class="dv">2</span>) <span class="sc">+</span> parada_covid))</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(fit_auto2) <span class="sc">|&gt;</span> </span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(.model<span class="sc">:</span>BIC)</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>fit_auto2 <span class="sc">|&gt;</span> </span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sarimax012dummy) <span class="sc">|&gt;</span> </span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">report</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Gráficos de resíduos do modelo com a variável binária.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>fit_auto2 <span class="sc">|&gt;</span> </span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sarimax012dummy) <span class="sc">|&gt;</span> </span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_tsresiduals</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Teste de Ljung-Box para os dois modelos. Os graus de liberdade diferem, pois o erro do modelo sem a variável binária segue um <span class="math inline">\(SARIMA(2,0,0)(2,0,0)_{12}\)</span>, com 4 coeficientes, enquanto o do modelo com a variável segue um <span class="math inline">\(SARIMA(3,0,0)(2,0,0)_{12}\)</span>, com 5 coeficientes.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">augment</span>(fit_auto2 <span class="sc">|&gt;</span> <span class="fu">select</span>(sarimax012)) <span class="sc">|&gt;</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">features</span>(.innov, ljung_box, <span class="at">dof =</span> <span class="dv">4</span>, <span class="at">lag =</span> <span class="dv">24</span>),</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">augment</span>(fit_auto2 <span class="sc">|&gt;</span> <span class="fu">select</span>(sarimax012dummy)) <span class="sc">|&gt;</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">features</span>(.innov, ljung_box, <span class="at">dof =</span> <span class="dv">5</span>, <span class="at">lag =</span> <span class="dv">24</span>)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Previsão para o primeiro semestre de 2025. A variável binária deve ser informada no período futuro, no caso igual a zero.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>auto_future<span class="sc">$</span>parada_covid <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">forecast</span>(fit_auto2, auto_future) <span class="sc">|&gt;</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(ind_auto <span class="sc">|&gt;</span> </span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>             <span class="fu">filter_index</span>(<span class="st">"2020-01"</span> <span class="sc">~</span> .) <span class="sc">|&gt;</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>             <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> serie, <span class="at">values_from =</span> valor), </span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">level =</span> <span class="cn">NULL</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Série horária de geração hidráulica.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>energia_elet <span class="sc">|&gt;</span> </span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(value) <span class="sc">+</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> <span class="st">"MWh"</span>,</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Geração de energia elétrica hidráulica para SE e CO do Brasil"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Gráficos de sazonalidade diária e semanal. O argumento <code>period</code> define o período sazonal.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>temp_elet <span class="sc">|&gt;</span> </span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_season</span>(value, <span class="at">period =</span> <span class="st">"1d"</span>) </span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>temp_elet <span class="sc">|&gt;</span> </span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_season</span>(value, <span class="at">period =</span> <span class="st">"1w"</span>) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Modelos de regressão dinâmica harmônica com ordem <span class="math inline">\(K = 1\)</span> a <span class="math inline">\(K = 6\)</span> para a sazonalidade diária e <span class="math inline">\(K = 3\)</span> para a semanal, considerando dados até 15/10/2023. A função <code>fourier</code> gera os termos de seno e cosseno, com o período definido em <code>period</code> e a ordem em <code>K</code>. Usa-se <code>PDQ(0,0,0)</code> para que o erro não tenha termos sazonais, uma vez que a sazonalidade é tratada pelos termos de Fourier.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>fit3 <span class="ot">&lt;-</span> <span class="fu">model</span>(energia_elet <span class="sc">|&gt;</span> <span class="fu">filter_index</span>(<span class="sc">~</span> <span class="st">"2023-10-15 00"</span>),</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">K = 1</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ARIMA</span>(<span class="fu">log</span>(value) <span class="sc">~</span> <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"day"</span>, <span class="at">K =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"week"</span>, <span class="at">K =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">PDQ</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>)),</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">K = 2</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ARIMA</span>(<span class="fu">log</span>(value) <span class="sc">~</span> <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"day"</span>, <span class="at">K =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"week"</span>, <span class="at">K =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">PDQ</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>)),</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">K = 3</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ARIMA</span>(<span class="fu">log</span>(value) <span class="sc">~</span> <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"day"</span>, <span class="at">K =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"week"</span>, <span class="at">K =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">PDQ</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>)),</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">K = 4</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ARIMA</span>(<span class="fu">log</span>(value) <span class="sc">~</span> <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"day"</span>, <span class="at">K =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"week"</span>, <span class="at">K =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">PDQ</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>)),</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">K = 5</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ARIMA</span>(<span class="fu">log</span>(value) <span class="sc">~</span> <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"day"</span>, <span class="at">K =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"week"</span>, <span class="at">K =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">PDQ</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>)),</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">K = 6</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ARIMA</span>(<span class="fu">log</span>(value) <span class="sc">~</span> <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"day"</span>, <span class="at">K =</span> <span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">fourier</span>(<span class="at">period =</span> <span class="st">"week"</span>, <span class="at">K =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">PDQ</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>))</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(fit3) <span class="sc">|&gt;</span> </span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(.model<span class="sc">:</span>BIC)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Coeficientes e ordem do erro de um dos modelos.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>fit3 <span class="sc">|&gt;</span> </span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="st">`</span><span class="at">K = 6</span><span class="st">`</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">report</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Previsão uma semana à frente, plotando os dados a partir de setembro.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>fc_elet_7days <span class="ot">&lt;-</span> fit3 <span class="sc">|&gt;</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">forecast</span>(<span class="at">h =</span> <span class="st">"7 days"</span>)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>elet_7nextdays <span class="ot">&lt;-</span> energia_elet <span class="sc">|&gt;</span> </span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_index</span>(<span class="st">"2023-09-01 00"</span> <span class="sc">~</span> <span class="st">"2023-10-22 00"</span>)</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>fc_elet_7days <span class="sc">|&gt;</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autoplot</span>(elet_7nextdays, <span class="at">level =</span> <span class="dv">80</span>) <span class="sc">+</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(.model), <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">colour =</span> <span class="st">"none"</span>, <span class="at">fill =</span> <span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Métricas de desempenho dos modelos para a semana de teste.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">accuracy</span>(fc_elet_7days, elet_7nextdays) <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(.model, RMSE, MAE, MAPE)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 

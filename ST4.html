@@ -279,15 +279,15 @@ window.Quarto = {
 <h2 data-number="4.1" class="anchored" data-anchor-id="regressão-linear-simples"><span class="header-section-number">4.1</span> Regressão linear simples</h2>
 <p>A regressão de séries temporais visa modelar uma série de interesse, dita dependente, em função de outra ou mais séries, referidas como independentes, às quais são supostamente relacionadas. Os métodos mais tradicionais consideram a dependência temporal da própria série para modelagem e previsão. Entretanto, em situações onde há séries relacionadas disponíveis a regressão pode ser útil. Ademais, há possibilidade de combinar a regressão com modelos autoregressivos integrados de médias móveis, conforme será abordado no capítulo 7.</p>
 <p>Seja um problema onde deseja-se prever uma série temporal contínua, <span class="math inline">\(y_1, y_2, ..., y_T\)</span>, em função de outra, <span class="math inline">\(x_1, x_2, ..., x_T\)</span>.</p>
-<p>Na <a href="ST7.html#fig-graos" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> são plotadas as séries temporais anuais de área plantada em hectare e grãos produzidos em toneladas no Brasil de 1977 a 2022, <a href="http://www.ipeadata.gov.br">Ipeadata</a>. As séries apresentam tendência de crescimento não linear com algumas flutuações.</p>
+<p>Na <a href="#fig-graosss" class="quarto-xref">Figura&nbsp;<span>4.1</span></a> são plotadas as séries temporais anuais de área plantada em hectare e grãos produzidos em toneladas no Brasil de 1977 a 2022, <a href="http://www.ipeadata.gov.br">Ipeadata</a>. As séries apresentam tendência de crescimento não linear com algumas flutuações.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-graos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-graosss" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-graos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ST4_files/figure-html/fig-graos-1.png" class="img-fluid figure-img" width="672">
+<div aria-describedby="fig-graosss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ST4_files/figure-html/fig-graosss-1.png" class="img-fluid figure-img" width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-graos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-graosss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;4.1: Produção de grãos no Brasil
 </figcaption>
 </figure>
@@ -467,20 +467,20 @@ Model: TSLM
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--1260485  -373637     4833   366638  1686087 
+-1276042  -365731   -15622   343952  1654840 
 
 Coefficients:
               Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) -8,345e+05  3,910e+05  -2,134 0,034413 *  
-producao     1,994e+00  5,027e-01   3,966 0,000112 ***
-importacao   1,057e+00  5,975e-02  17,696  &lt; 2e-16 ***
-exportacao  -6,639e-02  2,477e+00  -0,027 0,978650    
+(Intercept) -8,591e+05  3,906e+05  -2,199   0,0294 *  
+producao     2,007e+00  4,987e-01   4,025 8,97e-05 ***
+importacao   1,060e+00  5,991e-02  17,700  &lt; 2e-16 ***
+exportacao  -3,307e-02  2,438e+00  -0,014   0,9892    
 ---
 Signif. codes:  0 '***' 0,001 '**' 0,01 '*' 0,05 '.' 0,1 ' ' 1
 
-Residual standard error: 557700 on 152 degrees of freedom
-Multiple R-squared: 0,7079, Adjusted R-squared: 0,7021
-F-statistic: 122,8 on 3 and 152 DF, p-value: &lt; 2,22e-16</code></pre>
+Residual standard error: 552600 on 152 degrees of freedom
+Multiple R-squared: 0,7098, Adjusted R-squared: 0,704
+F-statistic: 123,9 on 3 and 152 DF, p-value: &lt; 2,22e-16</code></pre>
 </div>
 </div>
 <p>O modelo obtido pode ser escrito conforme <a href="#eq-regfert" class="quarto-xref">Equação&nbsp;<span>4.7</span></a>, onde <span class="math inline">\(\hat y_t\)</span> consiste na estimativa de vendas no período <span class="math inline">\(t\)</span>, <span class="math inline">\(x_{t1}\)</span> consiste no volume produzido, <span class="math inline">\(x_{t2}\)</span> no volume importado e <span class="math inline">\(x_{t3}\)</span> no volume exportado no período <span class="math inline">\(t\)</span>.</p>
